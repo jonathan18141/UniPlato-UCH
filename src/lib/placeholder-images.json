@@ -3,25 +3,49 @@
     {
       "id": "menu-item-1",
       "description": "Lomo Saltado",
-      "imageUrl": "https://picsum.photos/seed/lomo/600/400",
-      "imageHint": "peruvian food"
+      "imageUrl": "https://picsum.photos/seed/lomo-saltado/600/400",
+      "imageHint": "lomo saltado"
     },
     {
       "id": "menu-item-2",
       "description": "Ají de Gallina",
-      "imageUrl": "https://picsum.photos/seed/aji/600/400",
-      "imageHint": "creamy chicken"
+      "imageUrl": "https://picsum.photos/seed/aji-gallina/600/400",
+      "imageHint": "aji gallina"
     },
     {
       "id": "menu-item-3",
-      "description": "Ceviche",
+      "description": "Ceviche de Pescado",
       "imageUrl": "https://picsum.photos/seed/ceviche/600/400",
-      "imageHint": "fresh fish"
+      "imageHint": "peruvian ceviche"
+    },
+    {
+      "id": "menu-item-4",
+      "description": "Causa Rellena",
+      "imageUrl": "https://picsum.photos/seed/causa/600/400",
+      "imageHint": "causa rellena"
+    },
+    {
+      "id": "menu-item-5",
+      "description": "Ensalada Rusa",
+      "imageUrl": "https://picsum.photos/seed/ensalada-rusa/600/400",
+      "imageHint": "ensalada rusa"
+    },
+    {
+      "id": "menu-item-6",
+      "description": "Gelatina de Fresa",
+      "imageUrl": "https://picsum.photos/seed/gelatina/600/400",
+      "imageHint": "strawberry gelatin"
+    },
+    {
+      "id": "menu-item-7",
+      "description": "Chicha Morada",
+      "imageUrl": "https://picsum.photos/seed/chicha-morada/600/400",
+      "imageHint": "chicha morada"
     },
     {
       "id": "hero-cafeteria",
       "description": "University Cafeteria",
-      "imageUrl": "https://picsum.photos/seed/cafe/1200/600",
+      "imageUrl": "https://picsum.photos/seed/uch-cafe/1200/600",
       "imageHint": "modern cafeteria"
     }
   ]

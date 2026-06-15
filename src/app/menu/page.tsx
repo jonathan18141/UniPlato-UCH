@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -14,6 +15,7 @@ import { studentNutritionalAssistant } from "@/ai/flows/student-nutritional-assi
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const MOCK_MENU: MenuItem[] = [
   { id: "1", name: "Lomo Saltado", category: "principal", description: "Carne de res salteada con cebolla y tomate.", available: true, stock: 45 },
@@ -115,42 +117,48 @@ export default function MenuPage() {
               {["entrada", "principal", "postre", "bebida"].map((cat) => (
                 <TabsContent key={cat} value={cat} className="mt-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {MOCK_MENU.filter(item => item.category === cat).map(item => (
-                      <Card key={item.id} className="overflow-hidden border-none shadow-sm hover:shadow-md transition-shadow bg-white">
-                        <div className="relative h-48 w-full">
-                          <Image 
-                            src={`https://picsum.photos/seed/${item.id}/600/400`} 
-                            alt={item.name} 
-                            fill 
-                            className="object-cover"
-                            data-ai-hint={item.name}
-                          />
-                          {item.stock < 20 && (
-                            <Badge variant="destructive" className="absolute top-2 right-2">¡Quedan pocos!</Badge>
-                          )}
-                        </div>
-                        <CardHeader className="pb-2">
-                          <CardTitle className="flex justify-between items-center text-lg">
-                            {item.name}
-                            <span className="text-sm font-normal text-muted-foreground">S/ 7.50</span>
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent className="pb-2">
-                          <p className="text-sm text-muted-foreground line-clamp-2">{item.description}</p>
-                          <p className="text-xs mt-2 font-medium text-primary">Stock: {item.stock} raciones</p>
-                        </CardContent>
-                        <CardFooter>
-                          <Button 
-                            className="w-full" 
-                            onClick={() => addToCart(item)}
-                            disabled={cart.some(c => c.id === item.id)}
-                            variant={cart.some(c => c.id === item.id) ? "outline" : "default"}
-                          >
-                            {cart.some(c => c.id === item.id) ? "Seleccionado" : "Agregar"}
-                          </Button>
-                        </CardFooter>
-                      </Card>
-                    ))}
+                    {MOCK_MENU.filter(item => item.category === cat).map(item => {
+                      const placeholder = PlaceHolderImages.find(img => img.id === `menu-item-${item.id}`);
+                      const imageUrl = placeholder?.imageUrl || `https://picsum.photos/seed/${encodeURIComponent(item.name)}/600/400`;
+                      const imageHint = placeholder?.imageHint || item.name;
+
+                      return (
+                        <Card key={item.id} className="overflow-hidden border-none shadow-sm hover:shadow-md transition-shadow bg-white">
+                          <div className="relative h-48 w-full">
+                            <Image 
+                              src={imageUrl} 
+                              alt={item.name} 
+                              fill 
+                              className="object-cover"
+                              data-ai-hint={imageHint}
+                            />
+                            {item.stock < 20 && (
+                              <Badge variant="destructive" className="absolute top-2 right-2">¡Quedan pocos!</Badge>
+                            )}
+                          </div>
+                          <CardHeader className="pb-2">
+                            <CardTitle className="flex justify-between items-center text-lg">
+                              {item.name}
+                              <span className="text-sm font-normal text-muted-foreground">S/ 7.50</span>
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="pb-2">
+                            <p className="text-sm text-muted-foreground line-clamp-2">{item.description}</p>
+                            <p className="text-xs mt-2 font-medium text-primary">Stock: {item.stock} raciones</p>
+                          </CardContent>
+                          <CardFooter>
+                            <Button 
+                              className="w-full" 
+                              onClick={() => addToCart(item)}
+                              disabled={cart.some(c => c.id === item.id)}
+                              variant={cart.some(c => c.id === item.id) ? "outline" : "default"}
+                            >
+                              {cart.some(c => c.id === item.id) ? "Seleccionado" : "Agregar"}
+                            </Button>
+                          </CardFooter>
+                        </Card>
+                      );
+                    })}
                   </div>
                 </TabsContent>
               ))}
