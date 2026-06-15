@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -54,6 +53,7 @@ export default function MenuPage() {
   const analyzeNutrition = async () => {
     if (cart.length === 0) return;
     setIsAnalyzing(true);
+    setAnalysis(null);
     try {
       const dailyMenuStr = MOCK_MENU.map(m => `${m.name} (${m.category}): ${m.description}`).join(", ");
       const selectedNames = cart.map(c => c.name);
@@ -62,8 +62,12 @@ export default function MenuPage() {
         dailyMenu: dailyMenuStr
       });
       setAnalysis(result);
-    } catch (err) {
-      toast({ title: "Error", description: "No se pudo realizar el análisis nutricional.", variant: "destructive" });
+    } catch (err: any) {
+      toast({ 
+        title: "Error de IA", 
+        description: err.message || "No se pudo realizar el análisis nutricional. Intente nuevamente.", 
+        variant: "destructive" 
+      });
     } finally {
       setIsAnalyzing(false);
     }

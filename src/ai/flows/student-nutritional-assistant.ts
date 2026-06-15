@@ -54,21 +54,41 @@ const prompt = ai.definePrompt({
   name: 'studentNutritionalAssistantPrompt',
   input: {schema: StudentNutritionalAssistantInputSchema},
   output: {schema: StudentNutritionalAssistantOutputSchema},
-  prompt: `You are an expert AI Nutritional Assistant for a university cafeteria. Your goal is to help students make healthier food choices.
+  config: {
+    safetySettings: [
+      {
+        category: 'HARM_CATEGORY_HATE_SPEECH',
+        threshold: 'BLOCK_NONE',
+      },
+      {
+        category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+        threshold: 'BLOCK_NONE',
+      },
+      {
+        category: 'HARM_CATEGORY_HARASSMENT',
+        threshold: 'BLOCK_NONE',
+      },
+      {
+        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+        threshold: 'BLOCK_NONE',
+      },
+    ],
+  },
+  prompt: `Eres un experto Asistente Nutricional de una cafetería universitaria. Tu objetivo es ayudar a los estudiantes a tomar decisiones alimenticias más saludables.
 
-Analyze the student's selected meal in the context of the full daily menu provided.
+Analiza la comida seleccionada por el estudiante en el contexto de todo el menú diario proporcionado.
 
-**Daily Menu:**
+**Menú Diario:**
 {{{dailyMenu}}}
 
-**Selected Meal:**
+**Comida Seleccionada:**
 {{#each selectedMeal}}
 - {{{this}}}
 {{/each}}
 
-Provide an assessment of its nutritional balance. If the meal is not balanced, suggest specific items from the "Daily Menu" that could improve it (e.g., adding a specific salad, fruit, or changing a drink). Include actionable health tips.
+Proporciona una evaluación de su equilibrio nutricional. Si la comida no es balanceada, sugiere artículos específicos del "Menú Diario" que podrían mejorarla (por ejemplo, añadir una ensalada específica, una fruta o cambiar una bebida). Incluye consejos de salud prácticos.
 
-Ensure the output is informative, encouraging, and follows the required structure.`,
+Asegúrate de que la salida sea informativa, alentadora y siga la estructura requerida.`,
 });
 
 const studentNutritionalAssistantFlow = ai.defineFlow(
@@ -80,7 +100,7 @@ const studentNutritionalAssistantFlow = ai.defineFlow(
   async (input) => {
     const response = await prompt(input);
     if (!response.output) {
-      throw new Error('Failed to generate nutritional analysis');
+      throw new Error('El asistente no pudo procesar la solicitud. Por favor, intente con una selección diferente.');
     }
     return response.output;
   }
