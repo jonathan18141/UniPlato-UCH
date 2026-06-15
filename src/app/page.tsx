@@ -34,6 +34,9 @@ export default function HomePage() {
 
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-cafeteria');
 
+  // Extraemos el nombre de usuario del correo institucional (ej: jonortizho@uch.edu.pe -> jonortizho)
+  const username = user.email.split('@')[0];
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -49,7 +52,7 @@ export default function HomePage() {
           />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center p-6 space-y-6">
             <h1 className="text-4xl md:text-6xl font-headline font-bold drop-shadow-lg">
-              Bienvenido, {user.name.split(' ')[0]}
+              Bienvenido, {username}
             </h1>
             <p className="text-xl md:text-2xl font-body max-w-2xl drop-shadow-md">
               Reserva tu comida hoy de manera rápida y segura con pagos vía Yape/Plin.
