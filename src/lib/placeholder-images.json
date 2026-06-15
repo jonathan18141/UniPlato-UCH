@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "menu-item-1",
+      "description": "Lomo Saltado",
+      "imageUrl": "https://picsum.photos/seed/lomo/600/400",
+      "imageHint": "peruvian food"
+    },
+    {
+      "id": "menu-item-2",
+      "description": "Ají de Gallina",
+      "imageUrl": "https://picsum.photos/seed/aji/600/400",
+      "imageHint": "creamy chicken"
+    },
+    {
+      "id": "menu-item-3",
+      "description": "Ceviche",
+      "imageUrl": "https://picsum.photos/seed/ceviche/600/400",
+      "imageHint": "fresh fish"
+    },
+    {
+      "id": "hero-cafeteria",
+      "description": "University Cafeteria",
+      "imageUrl": "https://picsum.photos/seed/cafe/1200/600",
+      "imageHint": "modern cafeteria"
+    }
+  ]
 }
