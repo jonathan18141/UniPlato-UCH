@@ -55,6 +55,7 @@ const prompt = ai.definePrompt({
   input: {schema: StudentNutritionalAssistantInputSchema},
   output: {schema: StudentNutritionalAssistantOutputSchema},
   config: {
+    temperature: 0.4,
     safetySettings: [
       {
         category: 'HARM_CATEGORY_HATE_SPEECH',
@@ -74,21 +75,21 @@ const prompt = ai.definePrompt({
       },
     ],
   },
-  prompt: `Eres un experto Asistente Nutricional de una cafetería universitaria. Tu objetivo es ayudar a los estudiantes a tomar decisiones alimenticias más saludables.
+  system: `Eres un experto Asistente Nutricional de una cafetería universitaria peruana. 
+Tu objetivo es analizar la selección de comida de los estudiantes y proporcionar una evaluación nutricional constructiva.
+Debes responder SIEMPRE en formato JSON siguiendo exactamente el esquema proporcionado.`,
+  prompt: `Analiza la siguiente selección de comida en base al menú diario disponible.
 
-Analiza la comida seleccionada por el estudiante en el contexto de todo el menú diario proporcionado.
-
-**Menú Diario:**
+**Menú Diario Disponible:**
 {{{dailyMenu}}}
 
-**Comida Seleccionada:**
+**Comida Seleccionada por el Estudiante:**
 {{#each selectedMeal}}
 - {{{this}}}
 {{/each}}
 
-Proporciona una evaluación de su equilibrio nutricional. Si la comida no es balanceada, sugiere artículos específicos del "Menú Diario" que podrían mejorarla (por ejemplo, añadir una ensalada específica, una fruta o cambiar una bebida). Incluye consejos de salud prácticos.
-
-Asegúrate de que la salida sea informativa, alentadora y siga la estructura requerida.`,
+Evalúa si la comida es balanceada (debe incluir proteínas, carbohidratos y vegetales). 
+Si falta algo, sugiere específicamente qué plato o acompañamiento del "Menú Diario" debería agregar el estudiante.`,
 });
 
 const studentNutritionalAssistantFlow = ai.defineFlow(
@@ -100,7 +101,7 @@ const studentNutritionalAssistantFlow = ai.defineFlow(
   async (input) => {
     const response = await prompt(input);
     if (!response.output) {
-      throw new Error('El asistente no pudo procesar la solicitud. Por favor, intente con una selección diferente.');
+      throw new Error('El asistente no pudo generar un análisis válido. Intente con otra combinación de platos.');
     }
     return response.output;
   }

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect } from "react";
@@ -34,7 +33,7 @@ export default function HomePage() {
 
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-cafeteria');
 
-  // Extraemos el nombre de usuario del correo institucional (ej: jonortizho@uch.edu.pe -> jonortizho)
+  // Extraemos el nombre de usuario institucional completo (ej: jonortizho)
   const username = user.email.split('@')[0];
 
   return (
