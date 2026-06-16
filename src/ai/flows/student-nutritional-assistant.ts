@@ -1,4 +1,4 @@
-'use server';
+'use client';
 /**
  * @fileOverview An AI Nutritional Assistant for university students.
  *

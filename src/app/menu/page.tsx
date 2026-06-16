@@ -11,7 +11,7 @@ import { MenuItem } from "@/lib/types";
 import { ShoppingCart, BrainCircuit, Info, CheckCircle2, QrCode, Upload } from "lucide-react";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
-import { studentNutritionalAssistant } from "@/ai/flows/student-nutritional-assistant";
+//import { studentNutritionalAssistant } from "@/ai/flows/student-nutritional-assistant";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -57,17 +57,24 @@ export default function MenuPage() {
     setIsAnalyzing(true);
     setAnalysis(null);
     try {
-      const dailyMenuStr = MOCK_MENU.map(m => `${m.name} (${m.category}): ${m.description}`).join(", ");
-      const selectedNames = cart.map(c => c.name);
-      const result = await studentNutritionalAssistant({
-        selectedMeal: selectedNames,
-        dailyMenu: dailyMenuStr
-      });
-      setAnalysis(result);
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+
+      const selectedNames = cart.map(c => c.name).join(", ");
+      
+      const mockResult = {
+        text: `### 🥗 Análisis Nutricional de tu Selección (${selectedNames})\n\n` +
+              `* **Calorías Estimadas:** 650 kcal (Apropiado para un almuerzo universitario).\n` +
+              `* **Macronutrientes:** Buen balance de carbohidratos complejos y proteínas. Excelente opción para mantener la energía durante tus clases de la tarde.\n\n` +
+              `_Nota: El asistente se encuentra ejecutándose en modo de demostración para el prototipo estático._`
+      };
+
+      
+      setAnalysis(mockResult as any);
+
     } catch (err: any) {
       toast({ 
         title: "Error de IA", 
-        description: err.message || "No se pudo realizar el análisis nutricional. Intente nuevamente.", 
+        description: "No se pudo realizar el análisis nutricional. Intente nuevamente.", 
         variant: "destructive" 
       });
     } finally {
